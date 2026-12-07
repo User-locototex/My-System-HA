@@ -1,0 +1,11 @@
+digraph arquitectura {
+ graph [rankdir=LR,bgcolor="white",pad="0.3",nodesep="0.55",ranksep="0.95",fontname="DejaVu Sans",labelloc="t",label="MypeMarketing AI · Arquitectura academica (motores independientes)",fontsize=16];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,margin="0.24,0.14",color="#2C5374",fillcolor="#EDF5FA",fontcolor="#193F5D"];
+ proyect [label="MypeMarketing AI\nDatos y reglas de negocio",fillcolor="#173E61",fontcolor="white"];
+ postgres [label="PostgreSQL 17\n9 tablas · vista de KPI\nFragmentacion logica",fillcolor="#DCEFF8"];
+ oracle [label="Oracle 21c XE\n9 tablas · Data Pump\nReglas equivalentes",fillcolor="#E5E3F8"];
+ mongo [label="MongoDB\n5 colecciones\nReplica set PRIMARY / SECONDARY",fillcolor="#DEF2E9"];
+ cassandra [label="Cassandra 5\n5 tablas por consulta\nKeyspace de laboratorio",fillcolor="#FFF0D7"];
+ proyect -> postgres; proyect -> oracle; proyect -> mongo; proyect -> cassandra;
+ {rank=same;postgres;oracle;mongo;cassandra}
+}

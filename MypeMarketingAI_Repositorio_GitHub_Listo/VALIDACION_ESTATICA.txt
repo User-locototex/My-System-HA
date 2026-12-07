@@ -1,0 +1,5 @@
+postgresql: 9 tablas y 500 campañas etiquetadas por integrante - OK
+oracle: 9 tablas y 500 campañas etiquetadas por integrante - OK
+MongoDB: sintaxis de los archivos JS - OK
+Cassandra: 5 tablas y 1540 sentencias INSERT (10+30+500+500+500) - OK
+PRUEBAS NATIVAS DE BD: PENDIENTES

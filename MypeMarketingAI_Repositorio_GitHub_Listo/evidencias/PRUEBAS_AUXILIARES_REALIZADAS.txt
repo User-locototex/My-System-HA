@@ -1,0 +1,21 @@
+Resultados obtenidos dentro de este entorno de preparación; sin servidores PostgreSQL/Oracle/MongoDB/Cassandra.
+Fecha UTC: 2026-11-16T04:10:09.258032+00:00
+
+$ python tests/check_repo.py
+PASS: modelo, 500 campañas, 100/grupo y semillas postgresql
+PASS: modelo, 500 campañas, 100/grupo y semillas oracle
+PASS: 5 tablas Cassandra y 500 campañas/publicaciones/resultados de ejemplo
+PASS: sintaxis JavaScript MongoDB/replicación
+PASS: sintaxis Python de utilidades Cassandra
+PASS: verificación estática completada; no se ha probado ningún motor real en este comando
+EXIT_CODE=0
+
+$ python tests/test_modelo_auxiliar_sqlite.py
+PASS AUXILIAR: rechazo FK inexistente
+PASS AUXILIAR: rechazo Fechas invertidas
+PASS AUXILIAR: rechazo Copy de otra campaña
+PASS AUXILIAR: rechazo Métrica negativa
+PASS AUXILIAR: rechazo Día duplicado
+PASS AUXILIAR: 9 tablas, 500 campañas, 5 grupos de 100, vista y 5 reglas de integridad.
+AVISO: ejecución auxiliar SQLite; no constituye prueba nativa de PostgreSQL/Oracle.
+EXIT_CODE=0

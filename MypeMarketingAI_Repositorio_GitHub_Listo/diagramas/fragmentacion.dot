@@ -1,0 +1,12 @@
+digraph fragmentacion {
+ graph [rankdir=TB,bgcolor="white",fontname="DejaVu Sans",label="Fragmentacion horizontal por negocio · diseno logico",labelloc=t,pad=.25,fontsize=16,nodesep=.6,ranksep=.7];
+ node [shape=box,style="rounded,filled",fillcolor="#EDF5FA",color="#2C6C93",fontname="DejaVu Sans",fontsize=11,margin=".18,.12"];
+ origen [label="Datos relacionales originales\nnegocio_pyme → campana → dependientes"];
+ f0 [label="F0 · id_negocio MOD 2 = 0\nnegocios pares · hijos derivados",fillcolor="#DAEEE5"];
+ f1 [label="F1 · id_negocio MOD 2 = 1\nnegocios impares · hijos derivados",fillcolor="#F7EAD7"];
+ catalogo [label="ROL\nCatalogo replicado en ambos fragmentos",shape=note,fillcolor="#E6E7F7"];
+ union [label="Reconstruccion: F0 UNION ALL F1\ncompletitud y disyuncion",fillcolor="#CDE8F7"];
+ origen -> f0; origen -> f1; catalogo -> f0 [style=dashed]; catalogo -> f1 [style=dashed];
+ f0 -> union; f1 -> union;
+ {rank=same;f0;f1}
+}

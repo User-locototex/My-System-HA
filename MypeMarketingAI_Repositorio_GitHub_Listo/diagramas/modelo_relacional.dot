@@ -1,0 +1,27 @@
+digraph modelo {
+  graph [rankdir=TB,bgcolor="white",label="MypeMarketing AI · Modelo relacional (9 entidades)",labelloc=t,fontname="DejaVu Sans",fontsize=17,pad="0.32",nodesep="0.6",ranksep="0.8"];
+  node [shape=record,fontname="DejaVu Sans",style="rounded,filled",fillcolor="#EDF5FA",color="#2A6287",fontcolor="#173A56",fontsize=10,margin="0.14,0.09"];
+  edge [fontname="DejaVu Sans",color="#7895A8",fontcolor="#2A6287",fontsize=9,arrowsize=.7];
+  rol [label="{ROL|id_rol PK\lnombre_rol UNIQUE\l}"];
+  negocio [label="{NEGOCIO_PYME|id_negocio PK\lruc UNIQUE\l}"];
+  usuario [label="{USUARIO|id_usuario PK\lid_negocio FK\lid_rol FK\l}"];
+  campana [label="{CAMPANA_PUBLICITARIA|id_campana PK\lid_negocio FK\l}",fillcolor="#D8F0EE"];
+  publico [label="{PUBLICO_OBJETIVO|id_publico PK\lid_campana FK\l}"];
+  copy [label="{COPY_TEXT_IA|id_copy PK\lid_campana FK\l}"];
+  grafico [label="{GRAFICO_GENERADO|id_grafico PK\lid_campana FK\l}"];
+  publicacion [label="{PUBLICACION|id_publicacion PK\lid_campana FK\l(id_campana, id_copy) FK\l(id_campana, id_grafico) FK\l}"];
+  resultado [label="{RESULTADO_VENTAS|id_resultado PK\lid_campana FK\lUNIQUE (campana, dia)\l}"];
+  negocio -> usuario [label="1:N"];
+  rol -> usuario [label="1:N"];
+  negocio -> campana [label="1:N"];
+  campana -> publico [label="1:N"];
+  campana -> copy [label="1:N"];
+  campana -> grafico [label="1:N"];
+  campana -> publicacion [label="1:N"];
+  campana -> resultado [label="1:N"];
+  copy -> publicacion [label="1:N · FK compuesta",style=dashed];
+  grafico -> publicacion [label="0:N · FK compuesta",style=dashed];
+  {rank=same;usuario;campana}
+  {rank=same;publico;copy;grafico}
+  {rank=same;publicacion;resultado}
+}
